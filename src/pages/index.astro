@@ -107,7 +107,6 @@ import Layout from '../layouts/Layout.astro';
         <ul class="facts">
           <li><span class="facts__n" data-count="3">3</span> rooms</li>
           <li><span class="facts__n" data-count="10">10</span> min to the Sacred City</li>
-          <li>Free Wi-Fi</li>
           <li>Secure parking</li>
         </ul>
       </div>
@@ -118,7 +117,7 @@ import Layout from '../layouts/Layout.astro';
   <section id="rooms" class="rooms">
     <div class="wrap rooms__head">
       <h2 class="h2">Rooms</h2>
-      <p class="lede lede--muted">Three rooms, all with air conditioning, hot water and mosquito nets. Two upstairs, one opening straight onto the garden.</p>
+      <p class="lede lede--muted">Three rooms with hot water and mosquito nets throughout — the Balcony Room is air-conditioned, Garden and Family run on ceiling fans. Two upstairs, one opening straight onto the garden.</p>
     </div>
 
     <div class="wrap rooms__stack">
@@ -141,7 +140,7 @@ import Layout from '../layouts/Layout.astro';
             <div><dt>Guests</dt><dd>2</dd></div>
             <div><dt>View</dt><dd>Garden</dd></div>
           </dl>
-          <p class="room__amen">Fan · hot water · Wi-Fi · mosquito net</p>
+          <p class="room__amen">Fan · hot water · mosquito net</p>
           <div class="room__acts">
             <button type="button" class="btn btn--terracotta" data-ask-room="Garden Room">Ask about this room</button>
             <a class="link-underline" href="#/room/garden-room" data-open-room="Garden Room">View room details</a>
@@ -153,7 +152,7 @@ import Layout from '../layouts/Layout.astro';
         <div class="room__media">
           <div class="shots" role="group" aria-label="Balcony Room photos">
             <div class="shots__i"><img class="photo ph--4x3" src="/assets/img/balcony.jpg" alt="The upstairs balcony, with turned white balusters and a mango tree behind" loading="lazy"></div>
-            <div class="shots__i"><img class="photo ph--4x3" src="/assets/img/dining.jpg" alt="The dining room, tables laid under a ceiling fan" loading="lazy"></div>
+            <div class="shots__i"><img class="photo ph--4x3" src="/assets/img/balcony-room-bed.jpg" alt="The Balcony Room, with a queen bed, air conditioning and a dressing table" loading="lazy"></div>
             <div class="shots__i"><img class="photo ph--4x3" src="/assets/img/entrance-path.jpg" alt="Stepping stones across the garden leading to the front steps" loading="lazy"></div>
           </div>
           <div class="shots__dots" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
@@ -167,7 +166,7 @@ import Layout from '../layouts/Layout.astro';
             <div><dt>Guests</dt><dd>2</dd></div>
             <div><dt>View</dt><dd>Garden, tank</dd></div>
           </dl>
-          <p class="room__amen">Fan · hot water · Wi-Fi · balcony</p>
+          <p class="room__amen">Fan · AC · hot water · balcony</p>
           <div class="room__acts">
             <button type="button" class="btn btn--terracotta" data-ask-room="Balcony Room">Ask about this room</button>
             <a class="link-underline" href="#/room/balcony-room" data-open-room="Balcony Room">View room details</a>
@@ -193,7 +192,7 @@ import Layout from '../layouts/Layout.astro';
             <div><dt>Guests</dt><dd>4</dd></div>
             <div><dt>View</dt><dd>Garden and lane</dd></div>
           </dl>
-          <p class="room__amen">Fan · hot water · Wi-Fi · extra bed available</p>
+          <p class="room__amen">Fan · hot water · extra bed available</p>
           <div class="room__acts">
             <button type="button" class="btn btn--terracotta" data-ask-room="Family Room">Ask about this room</button>
             <a class="link-underline" href="#/room/family-room" data-open-room="Family Room">View room details</a>
@@ -213,7 +212,6 @@ import Layout from '../layouts/Layout.astro';
         <h2 class="h2 h2--light">What's here</h2>
         <ul class="amen__list">
           <li><svg class="ico ico--line" viewBox="0 0 24 24" fill="none" stroke="#A8B8A0" stroke-width="1.2" aria-hidden="true" focusable="false"><rect data-draw x="4" y="4" width="16" height="16" rx="1" pathLength="1"/><path data-draw d="M4 9h16M4 14h16M9 4v16M14 4v16" pathLength="1"/></svg>Mosquito nets in every room</li>
-          <li><svg class="ico ico--line" viewBox="0 0 24 24" fill="none" stroke="#A8B8A0" stroke-width="1.2" aria-hidden="true" focusable="false"><path data-draw d="M3 9c5-4 13-4 18 0" pathLength="1"/><path data-draw d="M7 13c3-2.5 7-2.5 10 0" pathLength="1"/><circle data-draw cx="12" cy="18" r="1.4" pathLength="1"/></svg>Free Wi-Fi</li>
           <li><svg class="ico ico--line" viewBox="0 0 24 24" fill="none" stroke="#A8B8A0" stroke-width="1.2" aria-hidden="true" focusable="false"><rect data-draw x="3" y="5" width="18" height="9" rx="2" pathLength="1"/><path data-draw d="M7 18h10" pathLength="1"/></svg>AC and non-AC rooms available</li>
           <li><svg class="ico ico--line" viewBox="0 0 24 24" fill="none" stroke="#A8B8A0" stroke-width="1.2" aria-hidden="true" focusable="false"><path data-draw d="M12 3c3 4 5 6 5 9a5 5 0 0 1-10 0c0-3 2-5 5-9Z" pathLength="1"/></svg>Hot water</li>
           <li><svg class="ico ico--line" viewBox="0 0 24 24" fill="none" stroke="#A8B8A0" stroke-width="1.2" aria-hidden="true" focusable="false"><path data-draw d="M4 19h16" pathLength="1"/><path data-draw d="M6 19V9l6-4 6 4v10" pathLength="1"/></svg>Garden terrace</li>
@@ -365,8 +363,8 @@ import Layout from '../layouts/Layout.astro';
           <div class="qa__panel" id="qa-6"><div><p>Children are welcome. Ask us about an extra bed or a cot. We have a house dog, so we can't take other pets.</p></div></div>
         </div>
         <div class="qa qa--last">
-          <h3><button type="button" class="qa__q" aria-expanded="false" aria-controls="qa-7">Parking, Wi-Fi and day tours<span class="qa__ico" aria-hidden="true">+</span></button></h3>
-          <div class="qa__panel" id="qa-7"><div><p>Secure parking on site. Fibre Wi-Fi throughout, fine for calls. We book Sigiriya, Mihintale and Wilpattu trips with drivers we know.</p></div></div>
+          <h3><button type="button" class="qa__q" aria-expanded="false" aria-controls="qa-7">Parking and day tours<span class="qa__ico" aria-hidden="true">+</span></button></h3>
+          <div class="qa__panel" id="qa-7"><div><p>Secure parking on site. We book Sigiriya, Mihintale and Wilpattu trips with drivers we know.</p></div></div>
         </div>
       </div>
     </div>
@@ -456,10 +454,9 @@ import Layout from '../layouts/Layout.astro';
     <p class="lede lede--muted rpage__lead" data-room-lead></p>
 
     <div class="rpage__pics">
-      <figure class="frame frame--wide"><div class="ph ph--16x10" data-room-shot-wide></div></figure>
-      <figure class="frame"><div class="ph ph--3x4" data-shot="bed detail"></div></figure>
-      <figure class="frame"><div class="ph ph--3x4" data-shot="bathroom"></div></figure>
-      <figure class="frame"><div class="ph ph--3x4" data-shot="view from the window"></div></figure>
+      <figure class="frame frame--wide"><img class="photo ph--16x10" data-room-shot="0" alt=""></figure>
+      <figure class="frame"><img class="photo ph--3x4" data-room-shot="1" alt=""></figure>
+      <figure class="frame"><img class="photo ph--3x4" data-room-shot="2" alt=""></figure>
     </div>
 
     <div class="rpage__grid">
@@ -471,10 +468,7 @@ import Layout from '../layouts/Layout.astro';
         <p class="body rpage__body"><span data-room-beds></span> Private bathroom with a hot shower, towels changed every second day.</p>
 
         <h3 class="h4">In the room</h3>
-        <ul class="rpage__amen">
-          <li>Ceiling fan</li><li>Hot water</li><li>Mosquito net</li>
-          <li>Fibre Wi-Fi</li><li>Safe</li><li>Wardrobe</li><li>Reading lights</li>
-        </ul>
+        <ul class="rpage__amen" data-room-amen></ul>
 
         <h3 class="h4">House rules</h3>
         <p class="body rpage__body rpage__body--last">Check-in from 2 pm, check-out by 11 am. Quiet after 10 pm — the garden carries sound. No smoking indoors. Free cancellation up to 48 hours before arrival.</p>
@@ -611,7 +605,6 @@ import Layout from '../layouts/Layout.astro';
   "checkinTime": "14:00",
   "checkoutTime": "11:00",
   "amenityFeature": [
-    { "@type": "LocationFeatureSpecification", "name": "Free Wi-Fi", "value": true },
     { "@type": "LocationFeatureSpecification", "name": "AC and non-AC rooms available", "value": true },
     { "@type": "LocationFeatureSpecification", "name": "Kitchen for guests", "value": true },
     { "@type": "LocationFeatureSpecification", "name": "Secure parking", "value": true }

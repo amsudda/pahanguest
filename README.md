@@ -125,20 +125,20 @@ are in `Guest house images/`.
 | 5 | `dining.jpg` | dining room under the ceiling fan |
 | 6 | `entrance-path.jpg` | stepping stones to the front steps |
 
-The room detail page's three small photos (bed detail, bathroom, view from the window — there's no
-real shot of any of these yet) are still a striped placeholder. The `data-shot` attribute on each
-one is the brief for that frame and renders as caption text while the placeholder is in place:
+`balcony-room-bed.jpg` (Balcony Room's card, in place of the old `dining.jpg` filler — a dining-room
+photo was never actually part of that room) is a real interior shot converted from a `.dng` RAW in
+`Guest house images/` with `sharp` (`.rotate().sharpen().jpeg({quality: 85, mozjpeg: true})` — no RAW
+decoder is available in this environment, so this uses the DNG's embedded ~1280×964 preview rather
+than a full-resolution demosaic; good enough for a card/detail-page photo, not for print).
 
-```html
-<div class="ph ph--3x4" data-shot="bed detail"></div>
-```
-
-To drop in a real photo, replace the element, add it under `public/assets/img/`, and keep the
-aspect-ratio class off:
-
-```html
-<img src="/assets/img/bed-detail.jpg" alt="The bed, made up with the mosquito net down" width="1200" height="1600" loading="lazy">
-```
+The room detail page (`#screen-room`) is one shared template for all three rooms — `paintRoom()`
+in `app.js` fills in the text (name, lead, body, beds, guests) *and* now the photos and in-room
+amenities list too, from each room's `shots` and `amen` arrays in `ROOMS`. The three `<img
+data-room-shot="0|1|2">` slots in `.rpage__pics` and the empty `<ul data-room-amen>` are painted
+per room on route; there's no placeholder left there, each room shows its own 3 real photos
+(reused from that room's card) and its own amenity list, so "Balcony Room" and "Garden Room" no
+longer read identically. To change what a room's detail page shows, edit that room's `shots`/`amen`
+arrays in `ROOMS` — the markup itself doesn't change per room.
 
 ## The hero slideshow
 

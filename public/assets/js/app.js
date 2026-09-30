@@ -28,21 +28,39 @@
       lead: 'Ground floor, double doors straight onto the lawn and the old neem tree.',
       guests: '2 guests',
       beds: 'One king bed.',
-      body: 'The coolest room in the house in the middle of the day, because the neem tree shades that side from about eleven. The doors open onto a small private stretch of lawn with two chairs. It is the room we give to guests who want to read.'
+      body: 'The coolest room in the house in the middle of the day, because the neem tree shades that side from about eleven. The doors open onto a small private stretch of lawn with two chairs. It is the room we give to guests who want to read.',
+      amen: ['Ceiling fan', 'Hot water', 'Mosquito net', 'Wardrobe', 'Reading lights', 'Safe'],
+      shots: [
+        { src: '/assets/img/house-garden.jpg', alt: 'The guest house seen across the lawn, with the tuk-tuk parked by the verandah' },
+        { src: '/assets/img/room-beds.jpg', alt: 'A guest room with a double bed and a single bed' },
+        { src: '/assets/img/twin-room.jpg', alt: 'A guest room with two beds and a garden view' }
+      ]
     },
     'Balcony Room': {
       slug: 'balcony-room',
       lead: 'Upstairs, with a private balcony you can watch the egrets come in at dusk.',
       guests: '2 guests',
       beds: 'One queen bed.',
-      body: 'Up the outside stairs, so you can come and go without passing through the house. The balcony looks over the palms towards Nuwara Wewa; you cannot quite see the water, but the breeze comes off it after dark when the road goes quiet.'
+      body: 'Up the outside stairs, so you can come and go without passing through the house. The balcony looks over the palms towards Nuwara Wewa; you cannot quite see the water, but the breeze comes off it after dark when the road goes quiet.',
+      amen: ['Ceiling fan', 'Air conditioning', 'Hot water', 'Private balcony', 'Wardrobe', 'Reading lights', 'Safe'],
+      shots: [
+        { src: '/assets/img/balcony.jpg', alt: 'The upstairs balcony, with turned white balusters and a mango tree behind' },
+        { src: '/assets/img/balcony-room-bed.jpg', alt: 'The Balcony Room, with a queen bed, air conditioning and a dressing table' },
+        { src: '/assets/img/entrance-path.jpg', alt: 'Stepping stones across the garden leading to the front steps' }
+      ]
     },
     'Family Room': {
       slug: 'family-room',
       lead: 'Upstairs corner room with two sleeping areas, good for four.',
       guests: '4 guests',
       beds: 'One king bed and two singles in a separate alcove.',
-      body: 'The biggest room, on the corner, with windows on two sides and a partition between the beds. Families usually take this one and use the landing outside as a spot for bags and dusty shoes.'
+      body: 'The biggest room, on the corner, with windows on two sides and a partition between the beds. Families usually take this one and use the landing outside as a spot for bags and dusty shoes.',
+      amen: ['Ceiling fan', 'Hot water', 'Mosquito net', 'Extra bed available', 'Wardrobe', 'Reading lights', 'Safe'],
+      shots: [
+        { src: '/assets/img/house-front.jpg', alt: 'The front of the white two-storey house, framed by a tree' },
+        { src: '/assets/img/twin-room.jpg', alt: 'A guest room with two beds and a garden view' },
+        { src: '/assets/img/room-beds.jpg', alt: 'A guest room with a double bed and a single bed' }
+      ]
     }
   };
 
@@ -671,7 +689,21 @@
     $('[data-room-body]', screenRoom).textContent = r.body;
     $('[data-room-beds]', screenRoom).textContent = r.beds;
     $('[data-room-guests]', screenRoom).textContent = r.guests;
-    $('[data-room-shot-wide]', screenRoom).setAttribute('data-shot', name + ' — wide shot from the doorway');
+
+    $$('[data-room-shot]', screenRoom).forEach(function (img) {
+      var shot = r.shots[Number(img.getAttribute('data-room-shot'))];
+      if (!shot) return;
+      img.src = shot.src;
+      img.alt = shot.alt;
+    });
+
+    var amenList = $('[data-room-amen]', screenRoom);
+    amenList.textContent = '';
+    r.amen.forEach(function (label) {
+      var li = document.createElement('li');
+      li.textContent = label;
+      amenList.appendChild(li);
+    });
 
     document.title = name + ' — ' + HOUSE;
     if (roomForm) roomForm.setRoom(name);

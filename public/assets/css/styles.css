@@ -966,14 +966,18 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   cursor: pointer;
 }
 .lb__img {
+  min-width: 0;
+  flex-direction: column;
+  gap: 10px;
   flex: 1;
   height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: repeating-linear-gradient(135deg, var(--forest-deep) 0 14px, var(--forest-mid) 14px 28px);
+  background: var(--forest-deep);
 }
+.lb__img img { width: 100%; min-height: 0; flex: 1; object-fit: contain; }
 .lb__cap {
   font: 400 0.8125rem/1.6 ui-monospace, Menlo, monospace;
   color: var(--mist);

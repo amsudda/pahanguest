@@ -31,9 +31,9 @@
       body: 'The coolest room in the house in the middle of the day, because the neem tree shades that side from about eleven. The doors open onto a small private stretch of lawn with two chairs. It is the room we give to guests who want to read.',
       amen: ['Ceiling fan', 'Hot water', 'Mosquito net', 'Wardrobe', 'Reading lights', 'Safe'],
       shots: [
-        { src: '/assets/img/house-garden.jpg', alt: 'The guest house seen across the lawn, with the tuk-tuk parked by the verandah' },
-        { src: '/assets/img/room-beds.jpg', alt: 'A guest room with a double bed and a single bed' },
-        { src: '/assets/img/twin-room.jpg', alt: 'A guest room with two beds and a garden view' }
+        { src: '/assets/img/courtyard-daylight.webp', alt: 'White guest house seen across the courtyard, with a green tuk-tuk beside the verandah' },
+        { src: '/assets/img/bedroom-daylight.webp', alt: 'Double and single beds with blue striped runners and a tall dressing mirror' },
+        { src: '/assets/img/twin-room-daylight.webp', alt: 'A guest room with two beds and a garden view' }
       ]
     },
     'Balcony Room': {
@@ -44,9 +44,9 @@
       body: 'Up the outside stairs, so you can come and go without passing through the house. The balcony looks over the palms towards Nuwara Wewa; you cannot quite see the water, but the breeze comes off it after dark when the road goes quiet.',
       amen: ['Ceiling fan', 'Air conditioning', 'Hot water', 'Private balcony', 'Wardrobe', 'Reading lights', 'Safe'],
       shots: [
-        { src: '/assets/img/balcony.jpg', alt: 'The upstairs balcony, with turned white balusters and a mango tree behind' },
-        { src: '/assets/img/balcony-room-bed.jpg', alt: 'The Balcony Room, with a queen bed, air conditioning and a dressing table' },
-        { src: '/assets/img/entrance-path.jpg', alt: 'Stepping stones across the garden leading to the front steps' }
+        { src: '/assets/img/balcony-daylight.webp', alt: 'Potted plants along the upstairs balcony beneath arched windows' },
+        { src: '/assets/img/balcony-room-bed-daylight.webp', alt: 'The Balcony Room, with a queen bed, air conditioning and a dressing table' },
+        { src: '/assets/img/entrance-path-daylight.webp', alt: 'Stepping stones across the garden leading to the front steps' }
       ]
     },
     'Family Room': {
@@ -57,22 +57,15 @@
       body: 'The biggest room, on the corner, with windows on two sides and a partition between the beds. Families usually take this one and use the landing outside as a spot for bags and dusty shoes.',
       amen: ['Ceiling fan', 'Hot water', 'Mosquito net', 'Extra bed available', 'Wardrobe', 'Reading lights', 'Safe'],
       shots: [
-        { src: '/assets/img/house-front.jpg', alt: 'The front of the white two-storey house, framed by a tree' },
-        { src: '/assets/img/twin-room.jpg', alt: 'A guest room with two beds and a garden view' },
-        { src: '/assets/img/room-beds.jpg', alt: 'A guest room with a double bed and a single bed' }
+        { src: '/assets/img/house-front-daylight.webp', alt: 'The front of the white two-storey house, framed by a tree' },
+        { src: '/assets/img/twin-room-daylight.webp', alt: 'A guest room with two beds and a garden view' },
+        { src: '/assets/img/bedroom-daylight.webp', alt: 'Double and single beds with blue striped runners and a tall dressing mirror' }
       ]
     }
   };
 
   /* Lightbox captions, in collage slot order — index matches data-lb. */
-  var PHOTOS = [
-    'the house and garden from the lawn',
-    'the upstairs balcony and the mango tree',
-    'the house from the garden',
-    'a guest room, double and single beds',
-    'the dining room, tables set for guests',
-    'the stepping stones to the front door'
-  ];
+  var galleryPhotos = $$('.gal__img');
 
   /* ------------------------------ helpers ----------------------------- */
   function $(sel, root) { return (root || document).querySelector(sel); }
@@ -432,6 +425,7 @@
 
   /* ---------------------------- lightbox ------------------------------ */
   var lb      = $('#lb');
+  var lbPhoto = $('[data-lb-photo]');
   var lbCap   = $('[data-lb-cap]');
   var lbCount = $('[data-lb-count]');
   var lbIndex = -1;
@@ -446,12 +440,15 @@
     layerClose(lb);
   }
   function stepLb(d) {
-    lbIndex = (lbIndex + d + PHOTOS.length) % PHOTOS.length;
+    lbIndex = (lbIndex + d + galleryPhotos.length) % galleryPhotos.length;
     paintLb();
   }
   function paintLb() {
-    lbCap.textContent = PHOTOS[lbIndex];
-    lbCount.textContent = (lbIndex + 1) + ' of ' + PHOTOS.length;
+    var photo = galleryPhotos[lbIndex];
+    lbPhoto.src = photo.src;
+    lbPhoto.alt = photo.alt;
+    lbCap.textContent = photo.alt;
+    lbCount.textContent = (lbIndex + 1) + ' of ' + galleryPhotos.length;
   }
 
   $$('[data-lb]').forEach(function (b) {
